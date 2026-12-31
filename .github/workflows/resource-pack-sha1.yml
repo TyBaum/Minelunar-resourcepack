@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag, for example v1.3.1'
+        description: 'Release tag, for example v1.5.0-SNAPSHOT'
         required: true
         type: string
 
@@ -26,13 +26,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          pack_dir="$RUNNER_TEMP/minelunar-pack"
-          mkdir -p "$pack_dir"
-          gh release download --pattern 'MineLunar.zip' --dir "$pack_dir" -- "$RELEASE_TAG"
-          hash="$(sha1sum "$pack_dir/MineLunar.zip" | awk '{print $1}')"
-          printf '%s\n' "$hash" > "$pack_dir/MineLunar.sha1"
+          pack_dir="$(mktemp -d "$RUNNER_TEMP/minelunar-pack.XXXXXX")"
+          cd "$pack_dir"
+
+          gh release download --pattern 'MineLunar.zip' -- "$RELEASE_TAG"
+          hash="$(sha1sum MineLunar.zip | cut -d ' ' -f 1)"
+          printf '%s\n' "$hash" > MineLunar.sha1
+
           {
             printf '### Resource pack SHA-1\n\n'
             printf '```properties\nresource-pack-sha1=%s\n```\n' "$hash"
           } >> "$GITHUB_STEP_SUMMARY"
-          gh release upload --clobber -- "$RELEASE_TAG" "$pack_dir/MineLunar.sha1"
+
+          test -s MineLunar.sha1
+          gh release upload --clobber -- "$RELEASE_TAG" ./MineLunar.sha1
