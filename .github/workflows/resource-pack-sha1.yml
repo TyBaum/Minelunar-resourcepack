@@ -35,4 +35,4 @@ jobs:
             printf '### Resource pack SHA-1\n\n'
             printf '```properties\nresource-pack-sha1=%s\n```\n' "$hash"
           } >> "$GITHUB_STEP_SUMMARY"
-          gh release upload --clobber -- "$RELEASE_TAG" "$pack_dir/Minelunar.sha1"
+          gh release upload --clobber -- "$RELEASE_TAG" "$pack_dir/MineLunar.sha1"
