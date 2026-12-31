@@ -28,9 +28,9 @@ jobs:
           set -euo pipefail
           pack_dir="$RUNNER_TEMP/minelunar-pack"
           mkdir -p "$pack_dir"
-          gh release download --pattern 'Minelunar.zip' --dir "$pack_dir" -- "$RELEASE_TAG"
-          hash="$(sha1sum "$pack_dir/Minelunar.zip" | awk '{print $1}')"
-          printf '%s\n' "$hash" > "$pack_dir/Minelunar.sha1"
+          gh release download --pattern 'MineLunar.zip' --dir "$pack_dir" -- "$RELEASE_TAG"
+          hash="$(sha1sum "$pack_dir/MineLunar.zip" | awk '{print $1}')"
+          printf '%s\n' "$hash" > "$pack_dir/MineLunar.sha1"
           {
             printf '### Resource pack SHA-1\n\n'
             printf '```properties\nresource-pack-sha1=%s\n```\n' "$hash"
